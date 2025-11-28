@@ -16,6 +16,28 @@ export default function WebDevPortfolio() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in-visible');
+        }
+      });
+    }, observerOptions);
+
+    const fadeElements = document.querySelectorAll('.fade-in-element');
+    fadeElements.forEach(el => observer.observe(el));
+
+    return () => {
+      fadeElements.forEach(el => observer.unobserve(el));
+    };
+  }, []);
+
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -31,8 +53,8 @@ export default function WebDevPortfolio() {
 
   const skills = [
     { category: "Frontend", items: ["React.js", "JavaScript (ES6+)", "HTML5 & CSS3", "Tailwind CSS", "Responsive Design"] },
-    { category: "Testing & QA", items: ["Java", "Playwright", "Test Rail", "API Testing", "Postman"] },
-    { category: "Tools & Others", items: ["Git & GitHub", "VS Code", "IntelliJ", "Netlify", "Chrome DevTools", "Agile/Scrum"] }
+    { category: "Testing & QA", items: ["Java", "Playwright", "Postman", "Test Rail", "API Testing", "Test Automation"] },
+    { category: "Tools & Others", items: ["Git & GitHub", "VS Code", "Netlify", "Chrome DevTools", "Agile/Scrum"] }
   ];
 
   const projects = [
@@ -53,13 +75,41 @@ export default function WebDevPortfolio() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
+      <style>{`
+        .fade-in-element {
+          opacity: 0;
+          transform: translateY(30px);
+          transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        
+        .fade-in-delay-1 {
+          transition-delay: 0.1s;
+        }
+        
+        .fade-in-delay-2 {
+          transition-delay: 0.2s;
+        }
+        
+        .fade-in-delay-3 {
+          transition-delay: 0.3s;
+        }
+        
+        .fade-in-delay-4 {
+          transition-delay: 0.4s;
+        }
+      `}</style>
       {/* Navigation */}
       <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-slate-950/95 backdrop-blur-md shadow-lg shadow-purple-500/10' : 'bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex justify-between items-center">
             <div className="text-2xl font-bold">
               <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-600 bg-clip-text text-transparent">
-                MyPortfolio
+                Andrewi's Portfolio
               </span>
             </div>
             
@@ -153,7 +203,7 @@ export default function WebDevPortfolio() {
       {/* About Section */}
       <section id="about" className="py-24 px-6 bg-gradient-to-b from-slate-950 to-slate-900">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 fade-in-element">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
               <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 My Journey
@@ -164,7 +214,7 @@ export default function WebDevPortfolio() {
 
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div className="space-y-6">
-              <div className="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover:border-purple-500/50 transition-all duration-300">
+              <div className="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover:border-purple-500/50 transition-all duration-300 fade-in-element">
                 <div className="flex items-start gap-4">
                   <div className="bg-gradient-to-br from-purple-600 to-pink-600 p-3 rounded-lg">
                     <CheckCircle size={24} />
@@ -179,7 +229,7 @@ export default function WebDevPortfolio() {
                 </div>
               </div>
 
-              <div className="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover:border-purple-500/50 transition-all duration-300">
+              <div className="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover:border-purple-500/50 transition-all duration-300 fade-in-element fade-in-delay-1">
                 <div className="flex items-start gap-4">
                   <div className="bg-gradient-to-br from-pink-600 to-purple-600 p-3 rounded-lg">
                     <Code size={24} />
@@ -194,7 +244,7 @@ export default function WebDevPortfolio() {
                 </div>
               </div>
 
-              <div className="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover:border-purple-500/50 transition-all duration-300">
+              <div className="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover:border-purple-500/50 transition-all duration-300 fade-in-element fade-in-delay-2">
                 <div className="flex items-start gap-4">
                   <div className="bg-gradient-to-br from-purple-600 to-blue-600 p-3 rounded-lg">
                     <Zap size={24} />
@@ -210,9 +260,9 @@ export default function WebDevPortfolio() {
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 p-8 rounded-2xl border border-purple-500/30 backdrop-blur-sm">
+            <div className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 p-8 rounded-2xl border border-purple-500/30 backdrop-blur-sm fade-in-element fade-in-delay-3">
               <h3 className="text-2xl font-bold mb-6 text-center">Why Hire Me?</h3>
-              <ul className="space-y-8">
+              <ul className="space-y-4">
                 {[
                   "Deep understanding of the full software development lifecycle",
                   "Strong debugging and problem-solving skills from QA background",
@@ -235,7 +285,7 @@ export default function WebDevPortfolio() {
       {/* Skills Section */}
       <section id="skills" className="py-24 px-6 bg-slate-900">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 fade-in-element">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
               <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Technical Skills
@@ -248,7 +298,7 @@ export default function WebDevPortfolio() {
             {skills.map((skillSet, index) => (
               <div
                 key={index}
-                className="bg-slate-950/50 p-8 rounded-xl border border-slate-800 hover:border-purple-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/10"
+                className={`bg-slate-950/50 p-8 rounded-xl border border-slate-800 hover:border-purple-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/10 fade-in-element fade-in-delay-${index + 1}`}
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="bg-gradient-to-br from-purple-600 to-pink-600 p-2 rounded-lg">
@@ -276,7 +326,7 @@ export default function WebDevPortfolio() {
       {/* Project Section */}
       <section id="project" className="py-24 px-6 bg-gradient-to-b from-slate-900 to-slate-950">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 fade-in-element">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
               <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Featured Project
@@ -287,7 +337,7 @@ export default function WebDevPortfolio() {
 
           <div className="space-y-12">
             {projects.map((project, index) => (
-              <div key={index} className="bg-slate-900/50 rounded-2xl border border-slate-800 overflow-hidden hover:border-purple-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/10">
+              <div key={index} className="bg-slate-900/50 rounded-2xl border border-slate-800 overflow-hidden hover:border-purple-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/10 fade-in-element">
                 <div className="p-8">
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
                     <div>
@@ -331,15 +381,15 @@ export default function WebDevPortfolio() {
                   </div>
 
                   {/* Live Demo */}
-                  <div className="bg-slate-950/70 p-4 rounded-xl border-2 border-purple-500/30 hover:border-purple-500/50 transition-all duration-300">
-                    <div className="mb-3 flex items-center justify-between">
-                      <h4 className="text-lg font-semibold text-purple-300">Live Demo</h4>
-                      <span className="flex items-center gap-2 text-sm text-gray-400">
+                  <div className="bg-slate-950/70 p-2 sm:p-4 rounded-xl border-2 border-purple-500/30 hover:border-purple-500/50 transition-all duration-300">
+                    <div className="mb-3 flex items-center justify-between px-2">
+                      <h4 className="text-base sm:text-lg font-semibold text-purple-300">Live Demo</h4>
+                      <span className="flex items-center gap-2 text-xs sm:text-sm text-gray-400">
                         <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
                         Active
                       </span>
                     </div>
-                    <div className="relative w-full bg-slate-900 rounded-lg overflow-hidden" style={{ paddingBottom: '56.25%' }}>
+                    <div className="relative w-full bg-slate-900 rounded-lg overflow-hidden" style={{ paddingBottom: '75%', minHeight: '400px' }}>
                       <iframe
                         src={project.link}
                         className="absolute top-0 left-0 w-full h-full"
@@ -349,6 +399,16 @@ export default function WebDevPortfolio() {
                         sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals"
                         style={{ border: 'none' }}
                       />
+                    </div>
+                    <div className="mt-3 px-2">
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-center py-2 sm:py-3 text-sm sm:text-base bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg font-semibold hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300"
+                      >
+                        Open in Full Screen
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -361,17 +421,17 @@ export default function WebDevPortfolio() {
       {/* Contact Section */}
       <section id="contact" className="py-24 px-6 bg-slate-950">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 fade-in-element">
             <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
               Let's Build Something Amazing
             </span>
           </h2>
-          <p className="text-xl text-gray-300 mb-12">
+          <p className="text-xl text-gray-300 mb-12 fade-in-element fade-in-delay-1">
             I'm actively seeking opportunities to contribute as a web developer. 
             Let's connect and discuss how I can add value to your team!
           </p>
           
-          <div className="flex flex-wrap justify-center gap-6 mb-12">
+          <div className="flex flex-wrap justify-center gap-6 mb-12 fade-in-element fade-in-delay-2">
             <a
               href="mailto:c.andrei0207@gmail.com"
               className="group flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg font-semibold hover:shadow-xl hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-105"
@@ -399,7 +459,7 @@ export default function WebDevPortfolio() {
             </a>
           </div>
 
-          <div className="bg-gradient-to-r from-purple-900/30 to-pink-900/30 p-8 rounded-xl border border-purple-500/30 backdrop-blur-sm">
+          <div className="bg-gradient-to-r from-purple-900/30 to-pink-900/30 p-8 rounded-xl border border-purple-500/30 backdrop-blur-sm fade-in-element fade-in-delay-3">
             <p className="text-gray-300 text-lg leading-relaxed">
               With a solid foundation in quality assurance and a passion for creating exceptional web experiences, 
               I bring a unique perspective to development. I'm ready to leverage my skills in building, testing, 
@@ -412,15 +472,16 @@ export default function WebDevPortfolio() {
       {/* Footer */}
       <footer className="py-8 px-6 border-t border-slate-900 bg-slate-950">
         <div className="max-w-7xl mx-auto text-center text-gray-400">
-          <p className="mb-2">© 2025 My Portfolio.</p>
+          <p className="mb-2">© 2025 Andrewi's Portfolio.</p>
           <p className="text-sm text-gray-500">Transitioning from QA to Web Development - Building quality into every line of code</p>
         </div>
       </footer>
 
+      {/* Back to Top Button */}
       {showBackToTop && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-16 right-16 p-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full shadow-lg hover:shadow-xl hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-110 z-40 group"
+          className="fixed bottom-8 right-8 p-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full shadow-lg hover:shadow-xl hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-110 z-40 group"
           aria-label="Back to top"
         >
           <ChevronUp size={24} className="group-hover:-translate-y-1 transition-transform" />
